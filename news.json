@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-23",
+  "checked": "2026-11-30",
   "items": [
     {
       "d": "2026-11-30",
@@ -10,6 +10,16 @@
       "xe": "'My Arrakis, My Superdrop' brings 3 drops: Balance of Power (8 new legends like Paul Atreides), Deserts of Arrakis (with Shai-Hulud) at $39.99 non-foil or $49.99 foil, and Spice at $59.99 halo foil only. The full bundle is $174.99. Sale starts 9 a.m. PT.",
       "u": "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop",
       "s": "Wizards"
+    },
+    {
+      "d": "2026-11-26",
+      "k": "producto",
+      "t": "Nauctis: los 4 mazos de Commander",
+      "x": "Blood in the Water (tiburones), Seal the Deal (focas y group hug), Terrors of the Abyss (criaturas marinas) y Merfolk Regiment (sirénidos que se giran y usan convoke). Cuestan $49.99, o $79.99 la versión premium, y se podrían comprar desde el prerelease del 29 de enero.",
+      "te": "Nauctis: the 4 Commander decks",
+      "xe": "Blood in the Water (Sharks), Seal the Deal (Seals and group hug), Terrors of the Abyss (sea creatures) and Merfolk Regiment (go-wide Merfolk with tap and convoke). They cost $49.99, or $79.99 for the premium version, and may be sold from the January 29 prerelease.",
+      "u": "https://www.thegamer.com/magic-the-gathering-nauctis-commander-precons-guide/",
+      "s": "TheGamer"
     },
     {
       "d": "2026-11-13",
@@ -24,12 +34,12 @@
     {
       "d": "2026-11-30",
       "k": "baneos",
-      "t": "Próximo anuncio de baneos: 30 de noviembre",
-      "x": "Wizards publica el siguiente anuncio de cartas baneadas y restringidas el 30 de noviembre de 2026. Aquí aparecerá lo que cambie.",
-      "te": "Next banned list announcement: November 30",
-      "xe": "Wizards publishes the next Banned and Restricted announcement on November 30, 2026. Any changes will show up here.",
-      "u": "https://magic.wizards.com/en/banned-restricted-list",
-      "s": "Wizards"
+      "t": "Anuncio de baneos hoy, 30 de noviembre: sin cambios en Standard",
+      "x": "Wizards ya adelantó que no habrá cambios en Standard; falta ver Commander y los demás formatos. El artículo sale hoy (normalmente al mediodía, hora de Perú) y lo comentan en vivo el martes 1 de diciembre.",
+      "te": "B&R announcement today, November 30: no Standard changes",
+      "xe": "Wizards already said there will be no Standard changes; Commander and other formats are still to be seen. The article goes up today (usually around noon Peru time) and they'll discuss it live on Tuesday, December 1.",
+      "u": "https://mtginsider.com/mtg-standard-no-bans-november-2026/",
+      "s": "MTG Insider"
     },
     {
       "d": "2026-11-06",
