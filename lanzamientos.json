@@ -1,0 +1,86 @@
+{
+  "checked": "2026-12-05",
+  "sets": [
+    {
+      "c": "nau", "n": "Nauctis: The Sunken Realm", "d": "2027-02-05", "k": "principal", "st": "reservas",
+      "pre": ["2027-01-29", "2027-02-04"], "arena": "2027-02-02", "champ": ["2027-02-19", "2027-03-18"],
+      "x": "Plano nuevo bajo el mar: tiburones, sirénidos, focas y monstruos del abismo, con la nueva acción de combate Dive. Hay 'God Packs': 1 de cada 1,000 sobres trae 14 raras o míticas. La carta llamativa de los Collector es Abyssal Lotus.",
+      "xe": "A new underwater plane: Sharks, Merfolk, Seals and abyssal monsters, with the new combat action Dive. There are 'God Packs': 1 in 1,000 packs has 14 rares or mythics. The Collector Booster chase card is Abyssal Lotus.",
+      "u": "https://magic.wizards.com/en/products/nauctis-the-sunken-realm", "q": "Nauctis The Sunken Realm",
+      "p": [
+        { "n": "Booster Display (30 sobres)", "ne": "Booster Display (30 packs)", "q": "booster box", "x": "Sobre suelto: $5.49", "xe": "Single pack: $5.49" },
+        { "n": "Collector Booster Display (12 sobres)", "ne": "Collector Booster Display (12 packs)", "q": "collector booster box", "x": "Sobre: $26.99 · trae caja extra Sunken Treasures", "xe": "Pack: $26.99 · includes a Sunken Treasures box topper" },
+        { "n": "Bundle", "q": "bundle", "usd": 57.99, "x": "9 sobres, básicas foil, carta promo y dado", "xe": "9 packs, foil basics, promo card and spindown" },
+        { "n": "Secret Lair Bundle", "q": "secret lair bundle", "usd": 89.99, "x": "2 Collector, 6 sobres, promos y básicas foil Abyssal Light", "xe": "2 Collector, 6 packs, promos and Abyssal Light foil basics" },
+        { "n": "Draft Night", "q": "draft night", "usd": 89.99, "x": "Para 4 jugadores: 12 sobres + 1 Collector", "xe": "For 4 players: 12 packs + 1 Collector" },
+        { "n": "Mazos de Commander (4)", "ne": "Commander decks (4)", "q": "commander deck", "usd": 49.99, "cmd": true, "x": "Merfolk Regiment · Terrors of the Abyss · Blood in the Water · Seal the Deal", "xe": "Merfolk Regiment · Terrors of the Abyss · Blood in the Water · Seal the Deal" },
+        { "n": "Commander Premium Edition", "q": "commander premium edition", "usd": 79.99, "cmd": true, "x": "Los mismos 4 mazos, todo foil", "xe": "The same 4 decks, all foil" }
+      ]
+    },
+    {
+      "n": "Marvel: Darkhold Destiny", "d": "2027-04-09", "k": "ub", "st": "reservas",
+      "pre": ["2027-04-02", "2027-04-08"], "preEst": true,
+      "x": "Set de Marvel con una historia original que salta entre dimensiones alrededor del Darkhold. Commander: Lords of Hel (Hela, negro-rojo), Midnight Sons (Blade, blanco-negro), Gods of Asgard (Thor, rojo-verde-blanco) y Strange Academy (Doctor Strange, blanco-azul-negro).",
+      "xe": "A Marvel set with an original dimension-hopping story around the Darkhold. Commander: Lords of Hel (Hela, black-red), Midnight Sons (Blade, white-black), Gods of Asgard (Thor, red-green-white) and Strange Academy (Doctor Strange, white-blue-black).",
+      "u": "https://magic.wizards.com/en/products/marvel/marvel-darkhold-destiny", "q": "Marvel Darkhold Destiny",
+      "p": [
+        { "n": "Booster Display", "q": "booster box", "x": "Sobre suelto: $6.99", "xe": "Single pack: $6.99" },
+        { "n": "Collector Booster", "q": "collector booster", "usd": 37.99, "x": "Precio por sobre", "xe": "Price per pack" },
+        { "n": "Bundle", "q": "bundle", "usd": 69.99 },
+        { "n": "Arcanum Bundle", "q": "arcanum bundle", "usd": 99.99, "x": "8 sobres y extras", "xe": "8 packs and extras" },
+        { "n": "Scene Box (2)", "q": "scene box", "usd": 41.99, "x": "Assault on Asgard · Skirmish at the Sanctum", "xe": "Assault on Asgard · Skirmish at the Sanctum" },
+        { "n": "Draft Night", "q": "draft night", "usd": 119.99 },
+        { "n": "Mazos de Commander (4)", "ne": "Commander decks (4)", "q": "commander deck", "usd": 74.99, "cmd": true, "x": "Lords of Hel · Midnight Sons · Gods of Asgard · Strange Academy", "xe": "Lords of Hel · Midnight Sons · Gods of Asgard · Strange Academy" },
+        { "n": "Commander Collector's Edition", "q": "commander collector's edition", "usd": 159.99, "cmd": true, "x": "Los 100 cartas en Surge Foil", "xe": "All 100 cards in Surge Foil" }
+      ]
+    },
+    {
+      "n": "Kamigawa: Titanbreach", "d": "2027-06-04", "k": "principal", "st": "anunciado",
+      "x": "Vuelta a Kamigawa con los kaiju de Ikoria. Tendrá mazos de Commander; todavía no dicen cuántos ni de qué tema.",
+      "xe": "A return to Kamigawa with Ikoria's kaiju. It will have Commander decks; how many and their themes aren't announced yet.",
+      "u": "https://magic.wizards.com/en/products", "q": "Kamigawa Titanbreach"
+    },
+    {
+      "n": "Set de Universes Beyond sin anunciar", "ne": "Unannounced Universes Beyond set", "d": "2027-08-06", "k": "ub", "st": "sinanunciar", "est": true,
+      "x": "Wizards confirmó 3 sets de Universes Beyond para 2027; este todavía no tiene nombre ni franquicia.",
+      "xe": "Wizards confirmed 3 Universes Beyond sets for 2027; this one doesn't have a name or franchise yet."
+    },
+    {
+      "n": "Zhalfir", "d": "2027-10-01", "k": "principal", "st": "anunciado",
+      "x": "Zhalfir vuelve como plano propio. Tendrá mazos de Commander; todavía sin detalles.",
+      "xe": "Zhalfir returns as its own plane. It will have Commander decks; no details yet.",
+      "u": "https://magic.wizards.com/en/products", "q": "Zhalfir"
+    },
+    {
+      "n": "Set de Universes Beyond sin anunciar", "ne": "Unannounced Universes Beyond set", "d": "2027-11-19", "k": "ub", "st": "sinanunciar", "est": true,
+      "x": "El último set del año. Sin nombre ni franquicia todavía.",
+      "xe": "The last set of the year. No name or franchise yet."
+    }
+  ],
+  "extras": [
+    {
+      "d": "2026-12-09", "k": "secretlair", "n": "Secret Lair x MSCHF: The Zeta Set (nueva venta)", "ne": "Secret Lair x MSCHF: The Zeta Set (new sale)",
+      "x": "Vuelve a venderse solo por 24 horas, después de los problemas de la primera venta en septiembre. Sobres al azar con cartas que imitan playtests de antes de Alpha (antes costaban $19.92). Se envían en la segunda mitad de 2027.",
+      "xe": "On sale again for just 24 hours, after the first sale's problems in September. Random packs with cards that mimic pre-Alpha playtests (they cost $19.92 before). They ship in the second half of 2027.",
+      "u": "https://secretlair.wizards.com/"
+    },
+    {
+      "d": "2027-02-01", "est": true, "k": "secretlair", "n": "Festival in a Box: MagicCon Detroit",
+      "x": "Fecha estimada (unos 25 días antes de la MagicCon). Wizards confirma el día y la hora poco antes.",
+      "xe": "Estimated date (about 25 days before the MagicCon). Wizards confirms the day and time shortly before.",
+      "u": "https://secretlair.wizards.com/"
+    },
+    {
+      "k": "secretlair", "n": "Secret Lair x Marvel: Doomsdrop",
+      "x": "Drop centrado en Doctor Doom. Todavía sin fecha ni precio.",
+      "xe": "A drop centered on Doctor Doom. No date or price yet.",
+      "u": "https://secretlair.wizards.com/"
+    },
+    {
+      "d": "2026-11-30", "k": "secretlair", "n": "Secret Lair: My Arrakis, My Superdrop (Dune)",
+      "x": "3 drops: Balance of Power, Deserts of Arrakis ($39.99 / $49.99 foil) y Spice ($59.99). Bundle completo $174.99.",
+      "xe": "3 drops: Balance of Power, Deserts of Arrakis ($39.99 / $49.99 foil) and Spice ($59.99). Full bundle $174.99.",
+      "u": "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop"
+    }
+  ]
+}
