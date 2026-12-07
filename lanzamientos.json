@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-05",
+  "checked": "2026-12-07",
   "sets": [
     {
       "c": "nau", "n": "Nauctis: The Sunken Realm", "d": "2027-02-05", "k": "principal", "st": "reservas",
@@ -71,9 +71,9 @@
       "u": "https://secretlair.wizards.com/"
     },
     {
-      "k": "secretlair", "n": "Secret Lair x Marvel: Doomsdrop",
-      "x": "Drop centrado en Doctor Doom. Todavía sin fecha ni precio.",
-      "xe": "A drop centered on Doctor Doom. No date or price yet.",
+      "d": "2026-12-16", "k": "secretlair", "n": "Secret Lair x Marvel: Doomsdrop",
+      "x": "Drop centrado en Doctor Doom, a la venta el 16 de diciembre (justo antes del estreno de Avengers: Doomsday). Todavía sin cartas ni precios.",
+      "xe": "A drop centered on Doctor Doom, on sale December 16 (right before Avengers: Doomsday opens). No cards or prices yet.",
       "u": "https://secretlair.wizards.com/"
     },
     {

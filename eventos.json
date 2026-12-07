@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "items": [
     {
       "d": "2026-11-13",
@@ -26,6 +26,19 @@
       "lugar": "Tiendas de Lima",
       "le": "Lima stores",
       "u": "https://locator.wizards.com/"
+    },
+    {
+      "d": "2027-02-05",
+      "d2": "2027-04-01",
+      "k": "commander",
+      "est": true,
+      "t": "Commander Night 2HG de Nauctis",
+      "te": "Nauctis 2HG Commander Night",
+      "x": "Commander en parejas con Nauctis; cada tienda puede hacer una por mes entre el 5 de febrero y el 1 de abril, pregunta en la tuya.",
+      "xe": "Commander in pairs with Nauctis; each store can run one per month between February 5 and April 1, ask yours.",
+      "lugar": "Tiendas de Lima",
+      "le": "Lima stores",
+      "u": "https://wpn.wizards.com/en/news/nauctis-the-sunken-realm-dates-and-details"
     }
   ]
 }
