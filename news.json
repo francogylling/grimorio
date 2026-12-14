@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "items": [
     {
       "d": "2027-02-26",
@@ -32,6 +32,16 @@
       "s": "MTG Rocks"
     },
     {
+      "d": "2026-12-14",
+      "k": "baneos",
+      "t": "Hoy: revisión especial de Commander",
+      "x": "Gavin Verhey publica hoy 14 de diciembre (unas 11 a. m. hora de Perú) un artículo largo sobre Commander: posibles baneos o desbaneos, cambios en la lista de Game Changers y en los brackets. Se habla de Rhystic Study, Jeweled Lotus e Iona, pero nada está confirmado.",
+      "te": "Today: special Commander update",
+      "xe": "Gavin Verhey publishes a long Commander article today, December 14 (around 8 a.m. PT): possible bans or unbans, changes to the Game Changers list and to the brackets. Rhystic Study, Jeweled Lotus and Iona are being discussed, but nothing is confirmed.",
+      "u": "https://mtginsider.com/mtg-commander-update-december-14-2026/",
+      "s": "MTG Insider"
+    },
+    {
       "d": "2026-12-09",
       "k": "producto",
       "t": "The Zeta Set vuelve a venderse el 9 de diciembre",
@@ -39,6 +49,16 @@
       "te": "The Zeta Set goes on sale again December 9",
       "xe": "The Secret Lair x MSCHF set is on sale again for just 24 hours, after the first sale's problems. Orders from this round ship in the second half of 2027.",
       "u": "https://magic.wizards.com/en/news/announcements/an-update-on-the-zeta-set-sale",
+      "s": "Wizards"
+    },
+    {
+      "d": "2026-12-08",
+      "k": "producto",
+      "t": "Star Wars llega a Magic en 2027",
+      "x": "Wizards y Lucasfilm anunciaron un acuerdo de varios años: Star Wars será el primer set 'Tentpole' de Universes Beyond, en mesa y en MTG Arena, por los 50 años de la saga. Todavía no hay fecha ni detalles de productos; darán más información a inicios de 2027.",
+      "te": "Star Wars comes to Magic in 2027",
+      "xe": "Wizards and Lucasfilm announced a multi-year deal: Star Wars will be Universes Beyond's first 'Tentpole' set, on tabletop and MTG Arena, for the saga's 50th anniversary. There's no date or product info yet; more details come in early 2027.",
+      "u": "https://magic.wizards.com/en/news/announcements/magic-the-gathering-and-star-wars-unite-two-legendary-fandoms",
       "s": "Wizards"
     },
     {
@@ -72,16 +92,6 @@
       "s": "TheGamer"
     },
     {
-      "d": "2026-11-16",
-      "k": "producto",
-      "t": "Secret Lair benéfico de Extra Life: 16 de noviembre",
-      "x": "El drop 'Rise of the Polygons' sale a la venta el 16 de noviembre; lo recaudado va a la campaña benéfica Extra Life.",
-      "te": "Extra Life charity Secret Lair: November 16",
-      "xe": "The 'Rise of the Polygons' drop goes on sale November 16; proceeds go to the Extra Life charity campaign.",
-      "u": "https://godisageek.com/2026/11/mtg-extra-life-2026-rise-of-the-polygons/",
-      "s": "GodisaGeek"
-    },
-    {
       "d": "2026-11-13",
       "k": "producto",
       "t": "MagicCon Atlanta: detalles de Nauctis",
@@ -110,16 +120,6 @@
       "xe": "20-card packs with 60 new commanders. Not sold in stores: only at MagicCons and in Secret Lair's Festival in a Box.",
       "u": "https://magic.wizards.com/en/news/announcements/secret-lair-heads-south-with-festival-in-a-box-atlanta-2026-and-mystery-booster-commander-edition",
       "s": "Wizards"
-    },
-    {
-      "d": "2026-11-09",
-      "k": "producto",
-      "t": "Secret Lair de Star Trek: preventa desde el 9 de noviembre",
-      "x": "'Set Phasers to Superdrop' trae 5 drops: tierras básicas full-art, Beam Me Up (Momentary Blink), cartas en klingon, Wrath of Khan (Buried Alive, Genesis Wave) y Lower Decks. Cada uno cuesta $29.99 normal o $39.99 foil.",
-      "te": "Star Trek Secret Lair: preorders from November 9",
-      "xe": "'Set Phasers to Superdrop' brings 5 drops: full-art basic lands, Beam Me Up (Momentary Blink), Klingon-script cards, Wrath of Khan (Buried Alive, Genesis Wave) and Lower Decks. Each costs $29.99 non-foil or $39.99 foil.",
-      "u": "https://icv2.com/articles/news/view/63737/",
-      "s": "ICv2"
     },
     {
       "d": "2026-11-06",

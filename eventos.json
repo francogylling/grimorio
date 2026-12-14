@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "items": [
     {
       "d": "2026-11-13",
@@ -13,6 +13,66 @@
       "lugar": "Tiendas de Lima",
       "le": "Lima stores",
       "u": "https://wpn.wizards.com/es/event/two-headed-giant-commander-night-star-trek"
+    },
+    {
+      "d": "2026-12-16",
+      "k": "standard",
+      "est": false,
+      "t": "Miércoles de Standard Showdown",
+      "te": "Wednesday Standard Showdown",
+      "x": "Torneo semanal de Standard a las 8 p. m.; inscripción S/ 25.",
+      "xe": "Weekly Standard tournament at 8 p.m.; entry S/ 25.",
+      "lugar": "La Mazmorra TCG",
+      "le": "La Mazmorra TCG",
+      "u": "https://locator.wizards.com/"
+    },
+    {
+      "d": "2026-12-17",
+      "k": "commander",
+      "est": false,
+      "t": "Commander casual",
+      "te": "Casual Commander",
+      "x": "Partidas casuales de Commander desde las 4 p. m.; gratis.",
+      "xe": "Casual Commander games from 4 p.m.; free.",
+      "lugar": "La Mazmorra TCG",
+      "le": "La Mazmorra TCG",
+      "u": "https://oazis.app/en/event/commander-casual-en-la-mazmorra-lima-2026-12-17"
+    },
+    {
+      "d": "2026-12-18",
+      "k": "commander",
+      "est": false,
+      "t": "Friday Night Magic Commander",
+      "te": "Friday Night Magic Commander",
+      "x": "FNM de Commander a las 7:30 p. m.; inscripción S/ 25 (revisa el bracket en la tienda).",
+      "xe": "Commander FNM at 7:30 p.m.; entry S/ 25 (check the bracket with the store).",
+      "lugar": "La Mazmorra TCG",
+      "le": "La Mazmorra TCG",
+      "u": "https://locator.wizards.com/"
+    },
+    {
+      "d": "2026-12-19",
+      "k": "commander",
+      "est": false,
+      "t": "Commander Bracket 2",
+      "te": "Commander Bracket 2",
+      "x": "Commander de nivel bajo (bracket 2) a las 6 p. m.; gratis.",
+      "xe": "Low-power Commander (bracket 2) at 6 p.m.; free.",
+      "lugar": "La Mazmorra TCG",
+      "le": "La Mazmorra TCG",
+      "u": "https://locator.wizards.com/"
+    },
+    {
+      "d": "2026-12-20",
+      "k": "otro",
+      "est": false,
+      "t": "Magic Presents: To Boldly Go (sellado)",
+      "te": "Magic Presents: To Boldly Go (Sealed)",
+      "x": "Torneo de sellado con Star Trek a las 12 del mediodía; inscripción S/ 25.",
+      "xe": "Star Trek Sealed tournament at noon; entry S/ 25.",
+      "lugar": "La Mazmorra TCG",
+      "le": "La Mazmorra TCG",
+      "u": "https://locator.wizards.com/"
     },
     {
       "d": "2027-01-29",

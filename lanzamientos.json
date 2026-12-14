@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "sets": [
     {
       "c": "nau", "n": "Nauctis: The Sunken Realm", "d": "2027-02-05", "k": "principal", "st": "reservas",
@@ -42,8 +42,8 @@
     },
     {
       "n": "Set de Universes Beyond sin anunciar", "ne": "Unannounced Universes Beyond set", "d": "2027-08-06", "k": "ub", "st": "sinanunciar", "est": true,
-      "x": "Wizards confirmó 3 sets de Universes Beyond para 2027; este todavía no tiene nombre ni franquicia.",
-      "xe": "Wizards confirmed 3 Universes Beyond sets for 2027; this one doesn't have a name or franchise yet."
+      "x": "Wizards confirmó 3 sets de Universes Beyond para 2027; este todavía no tiene nombre. El 8 de diciembre anunciaron Star Wars para 2027, pero sin decir en qué fecha sale.",
+      "xe": "Wizards confirmed 3 Universes Beyond sets for 2027; this one doesn't have a name yet. On December 8 they announced Star Wars for 2027, but didn't say when it releases."
     },
     {
       "n": "Zhalfir", "d": "2027-10-01", "k": "principal", "st": "anunciado",
@@ -53,8 +53,8 @@
     },
     {
       "n": "Set de Universes Beyond sin anunciar", "ne": "Unannounced Universes Beyond set", "d": "2027-11-19", "k": "ub", "st": "sinanunciar", "est": true,
-      "x": "El último set del año. Sin nombre ni franquicia todavía.",
-      "xe": "The last set of the year. No name or franchise yet."
+      "x": "El último set del año. Sin nombre ni franquicia todavía (Star Wars, anunciado para 2027, podría ser este u otro).",
+      "xe": "The last set of the year. No name or franchise yet (Star Wars, announced for 2027, could be this one or another)."
     }
   ],
   "extras": [
