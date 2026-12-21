@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14",
+  "checked": "2026-12-21",
   "items": [
     {
       "d": "2027-02-26",
@@ -22,33 +22,33 @@
       "s": "Playgroup"
     },
     {
+      "d": "2027-01-29",
+      "k": "reglas",
+      "t": "Rotación de Standard el 29 de enero",
+      "x": "Con el prerelease de Nauctis rota Standard en papel (en MTG Arena el 2 de febrero). Según las guías, salen los sets de 2023 y 2024: Wilds of Eldraine, Lost Caverns of Ixalan, Murders at Karlov Manor, Outlaws of Thunder Junction, Bloomburrow y Duskmourn. Foundations sigue legal.",
+      "te": "Standard rotates on January 29",
+      "xe": "Standard rotates in paper with the Nauctis prerelease (on MTG Arena on February 2). According to guides, the 2023 and 2024 sets leave: Wilds of Eldraine, Lost Caverns of Ixalan, Murders at Karlov Manor, Outlaws of Thunder Junction, Bloomburrow and Duskmourn. Foundations stays legal.",
+      "u": "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm",
+      "s": "Wizards"
+    },
+    {
       "d": "2026-12-16",
       "k": "producto",
-      "t": "Secret Lair de Doctor Doom: sale el 16 de diciembre",
-      "x": "El 'Doomsdrop' de Marvel, centrado en Doctor Doom, sale a la venta el 16 de diciembre, justo antes del estreno de Avengers: Doomsday. Todavía no muestran las cartas ni los precios.",
-      "te": "Doctor Doom Secret Lair: on sale December 16",
-      "xe": "Marvel's 'Doomsdrop', centered on Doctor Doom, goes on sale December 16, right before Avengers: Doomsday hits theaters. Cards and prices haven't been shown yet.",
-      "u": "https://mtgrocks.com/?p=207947",
-      "s": "MTG Rocks"
+      "t": "Secret Lair Doomsdrop (Marvel): a la venta el 16 de diciembre",
+      "x": "Tres drops: The Will of Doom, Bound by Fate y Squirrel Girl, a $29.99 normal o $39.99 foil cada uno. Los bundles cuestan $85.99 (todo normal), $114.99 (todo foil) y $199.99 (ambas versiones).",
+      "te": "Secret Lair Doomsdrop (Marvel): on sale December 16",
+      "xe": "Three drops: The Will of Doom, Bound by Fate and Squirrel Girl, at $29.99 non-foil or $39.99 foil each. Bundles cost $85.99 (all non-foil), $114.99 (all foil) and $199.99 (both finishes).",
+      "u": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
+      "s": "Wizards"
     },
     {
       "d": "2026-12-14",
       "k": "baneos",
-      "t": "Hoy: revisión especial de Commander",
-      "x": "Gavin Verhey publica hoy 14 de diciembre (unas 11 a. m. hora de Perú) un artículo largo sobre Commander: posibles baneos o desbaneos, cambios en la lista de Game Changers y en los brackets. Se habla de Rhystic Study, Jeweled Lotus e Iona, pero nada está confirmado.",
-      "te": "Today: special Commander update",
-      "xe": "Gavin Verhey publishes a long Commander article today, December 14 (around 8 a.m. PT): possible bans or unbans, changes to the Game Changers list and to the brackets. Rhystic Study, Jeweled Lotus and Iona are being discussed, but nothing is confirmed.",
-      "u": "https://mtginsider.com/mtg-commander-update-december-14-2026/",
-      "s": "MTG Insider"
-    },
-    {
-      "d": "2026-12-09",
-      "k": "producto",
-      "t": "The Zeta Set vuelve a venderse el 9 de diciembre",
-      "x": "El Secret Lair x MSCHF se vende otra vez solo por 24 horas, tras los problemas de la primera venta. Los pedidos de esta tanda se envían en la segunda mitad de 2027.",
-      "te": "The Zeta Set goes on sale again December 9",
-      "xe": "The Secret Lair x MSCHF set is on sale again for just 24 hours, after the first sale's problems. Orders from this round ship in the second half of 2027.",
-      "u": "https://magic.wizards.com/en/news/announcements/an-update-on-the-zeta-set-sale",
+      "t": "Commander: vuelven Griselbrand y Sylvan Primordial, y cambian los brackets",
+      "x": "Se desbanean Griselbrand y Sylvan Primordial (entran como Game Changers). Se agregan 8 Game Changers más (Mana Drain, Mox Opal, Entomb, Demonic Consultation, entre otros) y salen 4 (Consecrated Sphinx, Biorhythm, Coalition Victory, Panoptic Mirror). Los brackets ahora son: 1 Exhibition, 2 Battlecruiser, 3 Clash (hasta 3 Game Changers, sin combos de dos cartas), 4 High-Power (hasta 6) y 5 Unlimited (incluye cEDH). Próxima revisión: 8 de marzo de 2027.",
+      "te": "Commander: Griselbrand and Sylvan Primordial return, and brackets change",
+      "xe": "Griselbrand and Sylvan Primordial are unbanned (as Game Changers). 8 more Game Changers are added (Mana Drain, Mox Opal, Entomb, Demonic Consultation, among others) and 4 leave (Consecrated Sphinx, Biorhythm, Coalition Victory, Panoptic Mirror). Brackets are now: 1 Exhibition, 2 Battlecruiser, 3 Clash (up to 3 Game Changers, no two-card combos), 4 High-Power (up to 6) and 5 Unlimited (includes cEDH). Next check-in: March 8, 2027.",
+      "u": "https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026",
       "s": "Wizards"
     },
     {
@@ -100,16 +100,6 @@
       "xe": "Nauctis: The Sunken Realm releases February 5, 2027 with a new combat action called Dive, 4 Commander decks ($49.99, or $79.99 for the all-foil premium version) and 'God Packs': 1 in 1,000 packs has 14 rares or mythics.",
       "u": "https://www.cgmagonline.com/news/magiccon-atlanta-2026-announcements/",
       "s": "CGMagazine"
-    },
-    {
-      "d": "2026-11-13",
-      "k": "producto",
-      "t": "Sale Star Trek el 13 de noviembre",
-      "x": "Set de Universes Beyond con 4 mazos de Commander preconstruidos. Las presentaciones son del 6 al 12 de noviembre y la Commander Party es del 20 al 26.",
-      "te": "Star Trek releases November 13",
-      "xe": "Universes Beyond set with 4 preconstructed Commander decks. Prereleases run November 6–12 and the Commander Party is November 20–26.",
-      "u": "https://wpn.wizards.com/en/news/star-trek-dates-and-details",
-      "s": "WPN"
     },
     {
       "d": "2026-11-13",

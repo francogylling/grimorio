@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14",
+  "checked": "2026-12-21",
   "items": [
     {
       "d": "2026-11-13",
@@ -15,19 +15,7 @@
       "u": "https://wpn.wizards.com/es/event/two-headed-giant-commander-night-star-trek"
     },
     {
-      "d": "2026-12-16",
-      "k": "standard",
-      "est": false,
-      "t": "Miércoles de Standard Showdown",
-      "te": "Wednesday Standard Showdown",
-      "x": "Torneo semanal de Standard a las 8 p. m.; inscripción S/ 25.",
-      "xe": "Weekly Standard tournament at 8 p.m.; entry S/ 25.",
-      "lugar": "La Mazmorra TCG",
-      "le": "La Mazmorra TCG",
-      "u": "https://locator.wizards.com/"
-    },
-    {
-      "d": "2026-12-17",
+      "d": "2026-12-21",
       "k": "commander",
       "est": false,
       "t": "Commander casual",
@@ -36,22 +24,34 @@
       "xe": "Casual Commander games from 4 p.m.; free.",
       "lugar": "La Mazmorra TCG",
       "le": "La Mazmorra TCG",
-      "u": "https://oazis.app/en/event/commander-casual-en-la-mazmorra-lima-2026-12-17"
+      "u": "https://oazis.app/en/event/commander-casual-en-la-mazmorra-lima-2026-12-21"
     },
     {
-      "d": "2026-12-18",
-      "k": "commander",
+      "d": "2026-12-23",
+      "k": "standard",
       "est": false,
-      "t": "Friday Night Magic Commander",
-      "te": "Friday Night Magic Commander",
-      "x": "FNM de Commander a las 7:30 p. m.; inscripción S/ 25 (revisa el bracket en la tienda).",
-      "xe": "Commander FNM at 7:30 p.m.; entry S/ 25 (check the bracket with the store).",
+      "t": "Miércoles de Standard Showdown",
+      "te": "Wednesday Standard Showdown",
+      "x": "Torneo de Standard a las 8 p. m.; inscripción S/ 25.",
+      "xe": "Standard tournament at 8 p.m.; entry S/ 25.",
       "lugar": "La Mazmorra TCG",
       "le": "La Mazmorra TCG",
-      "u": "https://locator.wizards.com/"
+      "u": "https://oazis.app/en/event/miercoles-de-standard-showdown-lima-2026-12-23"
     },
     {
-      "d": "2026-12-19",
+      "d": "2026-12-25",
+      "k": "commander",
+      "est": false,
+      "t": "Friday Night Magic Commander Bracket 3",
+      "te": "Friday Night Magic Commander Bracket 3",
+      "x": "FNM de Commander bracket 3 a las 7:30 p. m.; inscripción S/ 22 (es Navidad, confirma con la tienda).",
+      "xe": "Bracket 3 Commander FNM at 7:30 p.m.; entry S/ 22 (it's Christmas, confirm with the store).",
+      "lugar": "La Mazmorra TCG",
+      "le": "La Mazmorra TCG",
+      "u": "https://oazis.app/en/event/friday-night-magic-commander-bracket-3-en-la-mazmorra-lima-2026-12-25"
+    },
+    {
+      "d": "2026-12-26",
       "k": "commander",
       "est": false,
       "t": "Commander Bracket 2",
@@ -60,10 +60,10 @@
       "xe": "Low-power Commander (bracket 2) at 6 p.m.; free.",
       "lugar": "La Mazmorra TCG",
       "le": "La Mazmorra TCG",
-      "u": "https://locator.wizards.com/"
+      "u": "https://oazis.app/en/event/commander-bracket-2-en-la-mazmorra-lima-2026-12-26"
     },
     {
-      "d": "2026-12-20",
+      "d": "2026-12-27",
       "k": "otro",
       "est": false,
       "t": "Magic Presents: To Boldly Go (sellado)",
@@ -72,7 +72,31 @@
       "xe": "Star Trek Sealed tournament at noon; entry S/ 25.",
       "lugar": "La Mazmorra TCG",
       "le": "La Mazmorra TCG",
-      "u": "https://locator.wizards.com/"
+      "u": "https://oazis.app/en/event/magic-presents-to-boldly-go-sellado-en-la-mazmorra-lima-2026-12-27"
+    },
+    {
+      "d": "2026-12-27",
+      "k": "commander",
+      "est": false,
+      "t": "Torneo Commander Bracket 3",
+      "te": "Commander Bracket 3 tournament",
+      "x": "Torneo de Commander bracket 3 a las 5 p. m.; inscripción S/ 15.",
+      "xe": "Bracket 3 Commander tournament at 5 p.m.; entry S/ 15.",
+      "lugar": "La Mazmorra TCG",
+      "le": "La Mazmorra TCG",
+      "u": "https://oazis.app/en/event/commander-bracket-3-en-la-mazmorra-lima-2026-12-27"
+    },
+    {
+      "d": "2027-01-08",
+      "k": "commander",
+      "est": false,
+      "t": "Friday Night Magic Commander",
+      "te": "Friday Night Magic Commander",
+      "x": "FNM de Commander a las 7:30 p. m.; inscripción S/ 25 (confirma el bracket con la tienda).",
+      "xe": "Commander FNM at 7:30 p.m.; entry S/ 25 (confirm the bracket with the store).",
+      "lugar": "La Mazmorra TCG",
+      "le": "La Mazmorra TCG",
+      "u": "https://oazis.app/en/event/friday-night-magic-commander-bracket-3-en-la-mazmorra-lima-2027-01-08"
     },
     {
       "d": "2027-01-29",
