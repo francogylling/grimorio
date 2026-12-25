@@ -2684,8 +2684,8 @@ const LANGS = [["","Inglés"],["es","Español"],["pt","Portugués"],["fr","Franc
 const LANG_NAMES = { "":"English", es:"Spanish", pt:"Portuguese", fr:"French", de:"German", it:"Italian", ja:"Japanese", ko:"Korean", ru:"Russian", zhs:"Chinese Simplified", zht:"Chinese Traditional", ph:"Phyrexian" };
 const ekey = e => e.id+"|"+(e.foil?1:0)+"|"+(e.cond&&e.cond!=="NM"?e.cond:"")+"|"+(e.lang||"")+"|"+(e.signed?1:0);
 const plainEntry = x => (!x.cond||x.cond==="NM") && !x.lang && !x.signed;
-function condFrom(v){ v = (v||"").toLowerCase().trim(); if(!v) return "";
-  if(/^(nm|near ?mint|mint|m|nm\/m|nm-m)$/.test(v)) return "";
+function condFrom(v){ v = (v||"").toLowerCase().replace(/[_-]+/g," ").trim(); if(!v) return ""; // ManaBox: near_mint, lightly_played…
+  if(/^(nm|near ?mint|mint|m|nm\/m|nm m)$/.test(v)) return "";
   if(/^(lp|light(ly)? played|excellent|ex|sp|slightly played)$/.test(v)) return "LP";
   if(/^(mp|moderately played|good|gd|played|pl)$/.test(v)) return "MP";
   if(/^(hp|heavily played|poor|po)$/.test(v)) return "HP";
