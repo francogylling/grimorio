@@ -25,12 +25,15 @@ def load_ci(path=None):
             cards = json.load(open(path))
         else:
             req = lambda u: urllib.request.Request(u, headers={"User-Agent": "Grimorio/1.0", "Accept": "application/json"})
-            with urllib.request.urlopen(req("https://api.scryfall.com/bulk-data/oracle-cards"), timeout=60) as r:
-                uri = json.load(r)["download_uri"]
+            with urllib.request.urlopen(req("https://api.scryfall.com/bulk-data"), timeout=60) as r:
+                lista = json.load(r).get("data") or []
+            uri = next((b["download_uri"] for b in lista if b.get("type") == "oracle_cards"), None)
+            if not uri:
+                raise ValueError("Scryfall no listó oracle_cards en /bulk-data")
             with urllib.request.urlopen(req(uri), timeout=300) as r:
                 cards = json.load(r)
     except Exception as e:  # sin colores esta semana: no es grave
-        print("sin identidad de color:", e)
+        print("sin identidad de color:", type(e).__name__, e)
         return {}
     ci = {}
     for c in cards:
