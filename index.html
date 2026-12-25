@@ -1296,6 +1296,27 @@ svg.emo-warn{color:#d68910}
 .di-chk{margin:8px 0 0;font-size:14px}
 .di-ok{margin:8px 0 0}
 .di-ec{flex-wrap:nowrap}.di-ec select{flex:1 1 0;width:0;min-width:0;max-width:240px}.di-ec .seg{flex:none}.di-ec .seg button{padding:8px 10px;white-space:nowrap}
+/* fase 27b: lista completa de precons */
+.di-set{display:flex;align-items:center;gap:8px;margin:12px 0 2px;padding:0 2px}
+.di-set .seticon{width:20px;height:20px}
+.di-set b{font-size:14px}
+.di-n{margin:0}
+.di-pr{padding:0;gap:0}
+.di-pmain{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:10px 12px;cursor:pointer}
+.di-pr>.di-add{margin-right:10px;border:0;color:inherit;cursor:pointer}
+.di-pr .mana{display:inline-flex;vertical-align:-3px;margin-left:4px}
+.di-step{flex:none;display:inline-flex;align-items:center;gap:6px;margin-right:8px}
+.di-step b{min-width:28px;text-align:center}
+.di-eh .di-step{margin-right:0}
+.di-copies{flex:1 1 auto;margin-right:0}.di-copies .hint{margin-right:2px}
+.di-ec{flex-wrap:wrap}
+.qa-tray .qa-tb{width:100%}
+.qa-tray.empty{display:block;border-width:1px 0 0;border-style:solid;border-color:var(--line);border-radius:0;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));text-align:left;color:inherit}
+@media (max-width:520px){ .di-copies .hint{display:none} }
+.di-pr .qa-pm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.di-more{width:100%;margin-top:6px}
+.di-am{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.di-am select{width:100%;max-width:520px}
 /* fase 28: reparto del deck con las cartas de cada categoría */
 .balrows{display:grid;gap:2px;margin:0 -4px}
 .balr{border-radius:12px}
@@ -7983,7 +8004,7 @@ function newDeckSheet(){
 }
 
 /* ============ Importar decks (fase 27): precons, links, listas y archivos, con estado Armado / Por armar ============ */
-const DI = { tab:"prod", pq:"", pt:"cmd", links:"", pn:"", pf:"", pt2:"", list:[], busy:"", msg:"" };
+const DI = { tab:"prod", pq:"", pt:"cmd", links:"", pn:"", pf:"", pt2:"", list:[], busy:new Set(), pend:{}, msg:"" };
 const DI_KEY = "grimorio.di";
 const DI_PT = [["cmd","Commander"],["start","Starter y Challenger"],["other","Otros"],["","Todos"]];
 function diStore(){ try{ localStorage.setItem(DI_KEY, JSON.stringify(DI.list)); }catch(e){} }
@@ -8022,6 +8043,12 @@ function builtNeedRows(rows, skipDeck){
   S.decks.forEach(d => { if(d.wish || d === skipDeck || d.id === skipDeck || deckStatus(d) !== "built") return; deckNeeds(d).forEach((q, n) => used.set(n, (used.get(n)||0) + q)); });
   const out = []; need.forEach((g, name) => { const free = Math.max(0, ownedByName(name) - (used.get(name)||0)); if(g.q > free) out.push({ id:g.id, foil:g.foil, n:g.q - free, name }); });
   return out;
+}
+// todas las cartas de un producto, multiplicadas por las copias compradas (con su foil)
+function allRowsNeed(rows, mult){
+  const m = new Map();
+  rows.forEach(([id, qty, board, foil]) => { const c = card(id); if(!c) return; const k = id + "|" + (foil ? 1 : 0); const g = m.get(k) || { id, foil:!!foil, n:0, name:c.name }; g.n += qty * mult; m.set(k, g); });
+  return [...m.values()];
 }
 function deckRows(d){ return [...d.cards.map(e => [e.id, e.qty, e.board, 0]), ...(d.commander ? [[d.commander, 1, "commander", 0]] : [])]; }
 function addNeedToCollection(need, src){
@@ -8087,37 +8114,64 @@ function diBody(){
 }
 function diMsg(t){ DI.msg = t; const m = $("#diMsg"); if(m) m.innerHTML = t; }
 
-/* Precons: los mazos cerrados de Wizards con su edición exacta */
+/* Precons: todos los mazos cerrados de Wizards, agrupados por set, con su símbolo, sus colores y cuántos compraste */
+const DI_PAGE = 120;
+function diProdRow(p){
+  const e = DI.list.find(x => x.pi === p.n && x.src === "precon"), q = e ? e.q || 1 : 0;
+  return `<div class="qa-p di-pr ${q ? "di-in" : ""}" data-dipr="${p.i}">
+    <button type="button" class="di-pmain" data-dip="${p.i}" aria-label="${q ? "Sumar otra copia de" : "Agregar"} ${esc(p.n)}">${setIcon(p.s)}<span class="qa-pm"><b data-notr>${esc(p.n)}</b><small>${p.ci != null ? `${colorsHtml(p.ci.split(""))} ` : ""}${(() => { const cm = p.c.filter(c => c[5] === "c").map(c => c[4]); return cm.length ? `<span data-notr>${esc(cm.join(" + "))}</span>` : esc(tr(QA_TYPE_ES[p.t] || p.t)); })()}</small></span></button>
+    ${q ? `<span class="di-step"><button type="button" class="btn small" data-dim="${p.i}" aria-label="Una copia menos">−</button><b aria-label="Copias">×${q}</b><button type="button" class="btn small" data-dip="${p.i}" aria-label="Una copia más">+</button></span>` : `<button type="button" class="di-add" data-dip="${p.i}" aria-label="Agregar ${esc(p.n)}">＋</button>`}</div>`;
+}
 async function diProdTab(B){
-  B.innerHTML = `<div class="qa-num"><input id="diPq" type="search" autocomplete="off" placeholder="Busca el mazo (ej: Final Fantasy, Eldrazi, Starter Kit)" aria-label="Buscar mazo preconstruido" value="${esc(DI.pq)}"></div>
+  B.innerHTML = `<div class="qa-num"><input id="diPq" type="search" autocomplete="off" placeholder="Busca el mazo, el set o el comandante (ej: Eldrazi, Final Fantasy, Ulalek)" aria-label="Buscar mazo preconstruido" value="${esc(DI.pq)}"></div>
     <div class="ctypes" role="group" aria-label="Tipo de mazo">${DI_PT.map(([k,l]) => `<button type="button" class="chip" data-dipt="${k}" aria-pressed="${DI.pt===k}">${l}</button>`).join("")}</div>
-    <div class="hint qa-help">Toca un mazo para sumarlo a la lista de abajo con su edición exacta. Si lo compraste y lo tienes armado tal cual, déjalo en «Ya armado».</div>
+    <div class="hint qa-help">Toca un mazo para sumarlo; si compraste más de uno, toca <b>+</b> por cada copia. Entra con su edición exacta y por defecto como armado.</div>
     <p class="hint" id="diMsg">${DI.msg}</p>
     <div id="diPl" class="qa-pl"><p class="loading">Cargando mazos…</p></div>`;
+  let list = [], shown = 0, obs = null;
+  const more = () => { const L = $("#diPl"); if(!L) return; const old = $(".di-more", L); if(old) old.remove();
+    let h = "", prev = shown ? list[shown - 1] : null;
+    list.slice(shown, shown + DI_PAGE).forEach(p => { if(!prev || prev.s !== p.s || prev.sn !== p.sn) h += `<div class="di-set">${setIcon(p.s)}<b data-notr>${esc(p.sn || printedCode(p.s))}</b><span class="hint">${esc((p.r||"").slice(0,4))}</span></div>`; h += diProdRow(p); prev = p; });
+    shown = Math.min(list.length, shown + DI_PAGE);
+    if(shown < list.length) h += `<button type="button" class="btn ghost di-more">${tr(`Ver más (${shown} de ${list.length})`)}</button>`;
+    L.insertAdjacentHTML("beforeend", h); bindRows(L);
+    const m = $(".di-more", L); if(m){ m.onclick = more; if(obs) obs.observe(m); } };
+  const bindRows = L => {
+    $$("[data-dip]", L).forEach(b => b.onclick = () => diAddProd(QA.prod[+b.dataset.dip]));
+    $$("[data-dim]", L).forEach(b => b.onclick = () => diProdQty(QA.prod[+b.dataset.dim], -1)); };
   const draw = () => { const L = $("#diPl"); if(!L) return; if(QA.prodErr){ L.innerHTML = `<div class="empty"><h3>No pude cargar la lista de mazos</h3><span>${esc(QA.prodErr)}</span></div>`; return; }
     const ws = norm(DI.pq).split(/\s+/).filter(Boolean);
-    const list = QA.prod.filter(p => diIsDeck(p) && (!DI.pt || p.k === DI.pt) && ws.every(w => p.nn.includes(w)));
-    L.innerHTML = list.slice(0, 80).map(p => { const inL = DI.list.some(x => x.pi === p.n);
-      return `<button type="button" class="qa-p ${inL ? "di-in" : ""}" data-dip="${p.i}">${setIcon(p.s)}<span class="qa-pm"><b data-notr>${esc(p.n)}</b><small>${esc(tr(QA_TYPE_ES[p.t] || p.t))} · ${esc(p.sn || printedCode(p.s))} · ${esc((p.r||"").slice(0,4))}</small></span><span class="di-add" aria-hidden="true">${inL ? "✓" : "＋"}</span></button>`; }).join("")
-      + (list.length > 80 ? `<p class="hint">${tr(`Mostrando 80 de ${list.length}. Escribe más para afinar.`)}</p>` : list.length ? "" : `<p class="hint">Ningún mazo coincide.</p>`);
-    $$("[data-dip]", L).forEach(b => b.onclick = () => diAddProd(QA.prod[+b.dataset.dip], b)); };
+    list = QA.prod.filter(p => diIsDeck(p) && (!DI.pt || p.k === DI.pt) && ws.every(w => p.nn.includes(w) || (p.cn || "").includes(w)));
+    shown = 0; L.innerHTML = list.length ? `<p class="hint di-n">${list.length} ${list.length === 1 ? tr("mazo") : tr("mazos")}</p>` : `<p class="hint">Ningún mazo coincide.</p>`;
+    if(obs) obs.disconnect(); obs = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting && e.target.isConnected){ obs.unobserve(e.target); more(); } }), { root:$("#diBody"), rootMargin:"600px" }) : null;
+    more(); };
+  // redibuja solo la fila de un mazo (al sumar o quitar copias), sin perder la posición
+  DI.drawProd = p => { const r = p && $(`[data-dipr="${p.i}"]`); if(r){ r.outerHTML = diProdRow(p); const n = $(`[data-dipr="${p.i}"]`); if(n) bindRows(n); } else if(!p) draw(); };
   $("#diPq").oninput = e => { DI.pq = e.target.value; if(QA.prod) draw(); };
   $$("[data-dipt]", B).forEach(b => b.onclick = () => { DI.pt = b.dataset.dipt; $$("[data-dipt]", B).forEach(x => x.setAttribute("aria-pressed", x === b)); if(QA.prod) draw(); });
-  try{ await qaLoadProd(); QA.prodErr = ""; }catch(e){ QA.prodErr = e.message; }
-  draw(); DI.drawProd = draw;
+  try{ await qaLoadProd(); QA.prod.forEach(p => { if(p.cn == null) p.cn = norm(p.c.filter(c => c[5] === "c").map(c => c[4]).join(" ")); }); QA.prodErr = ""; }catch(e){ QA.prodErr = e.message; }
+  draw();
 }
-async function diAddProd(p, btn){
-  if(!p || DI.busy) return;
-  if(DI.list.some(x => x.pi === p.n)){ toast(tr("Ese mazo ya está en la lista")); return; }
-  DI.busy = p.n; if(btn) btn.classList.add("busy"); diMsg(`${tr("Buscando las cartas de")} <b data-notr>${esc(p.n)}</b>…`);
+function diProdQty(p, d){
+  const e = p && DI.list.find(x => x.pi === p.n && x.src === "precon"); if(!e) return;
+  e.q = (e.q || 1) + d; if(e.q <= 0) DI.list.splice(DI.list.indexOf(e), 1);
+  diStore(); diTray(); if(DI.drawProd) DI.drawProd(p);
+}
+async function diAddProd(p){
+  if(!p) return;
+  if(DI.list.some(x => x.pi === p.n && x.src === "precon")) return diProdQty(p, +1);
+  if(DI.busy.has(p.n)){ DI.pend[p.n] = (DI.pend[p.n] || 1) + 1; diMsg(`${tr("Copias")}: ×${DI.pend[p.n]} · ${tr("Buscando las cartas de")} <b data-notr>${esc(p.n)}</b>…`); return; } DI.busy.add(p.n);
+  const r = $(`[data-dipr="${p.i}"]`); if(r) r.classList.add("busy");
+  diMsg(`${tr("Buscando las cartas de")} <b data-notr>${esc(p.n)}</b>…`);
   try{
     const lines = p.c.map(c => ({ raw:`${c[0]} ${c[4]}`, qty:c[0], name:c[4], set:(c[1] || p.s || "").toLowerCase() || null, cn:c[2] || null, foil:!!c[3], board: c[5] === "c" ? "commander" : c[5] === "s" ? "side" : c[5] === "x" ? "x" : "main" }));
     let { found, missing } = await resolveLines(lines, false);
     if(missing.length){ const r2 = await resolveLines(missing.map(l => Object.assign({}, l, { set:null, cn:null })), false); found = found.concat(r2.found); missing = r2.missing; }
-    diPush({ n:p.n, f:diProdFmt(p), st:"built", add:true, src:"precon", pi:p.n, c:diRows(found), miss:missing.map(l => l.raw) });
+    const q = DI.pend[p.n] || 1; delete DI.pend[p.n];
+    diPush({ n:p.n, f:diProdFmt(p), st:"built", add:true, am:"all", q, src:"precon", pi:p.n, c:diRows(found), miss:missing.map(l => l.raw) });
     diMsg(`✓ <b data-notr>${esc(p.n)}</b> ${tr("está en la lista")}.` + (missing.length ? ` ${tr("No encontré")}: ${esc(missing.map(l => l.name).join(", "))}` : ""));
   }catch(e){ diMsg(esc(tr("No pude leer ese mazo") + ": " + e.message)); }
-  DI.busy = ""; if(DI.drawProd && DI.tab === "prod") DI.drawProd();
+  DI.busy.delete(p.n); if(DI.drawProd && DI.tab === "prod") DI.drawProd(p);
 }
 
 /* Links de Moxfield / Archidekt, uno por línea */
@@ -8200,15 +8254,21 @@ function diTray(){
   const T = $("#diTray"); if(!T) return; const L = DI.list;
   T.classList.toggle("empty", !L.length);
   T.innerHTML = `${L.length ? `<div class="qa-tl di-tl">${L.map((x, i) => { const cmd = x.c.find(r => r[2] === "commander"), cc = cmd && card(cmd[0]), first = cc || card((x.c.find(r => r[2] === "main") || [])[0]);
-      const need = x.st === "built" ? builtNeedRows(x.c) : [], nn = need.reduce((a,y) => a + y.n, 0), cnt = diCount(x), target = (FORMATS[x.f] || FORMATS.commander).max || (FORMATS[x.f] || FORMATS.commander).min;
+      const pre = x.src === "precon", q = x.q || 1, am = x.am || (pre ? "all" : x.add ? "missing" : "none");
+      const need = x.st === "built" || pre ? builtNeedRows(x.c) : [], nn = need.reduce((a,y) => a + y.n, 0), all = x.c.reduce((a,r) => a + r[1], 0), cnt = diCount(x), target = (FORMATS[x.f] || FORMATS.commander).max || (FORMATS[x.f] || FORMATS.commander).min;
       return `<div class="di-e" data-die="${i}">
         <div class="di-eh">${first ? `<img src="${esc(first.sm || first.img)}" alt="">` : `<span class="di-noimg"></span>`}
           <div class="di-em"><input type="text" class="di-name" data-din="${i}" value="${esc(x.n)}" aria-label="Nombre del deck" data-notr>
             <span class="hint">${cc ? `<span data-notr>${esc(cc.name)}</span> · ` : ""}${cnt}/${target} ${tr("cartas")}${x.miss && x.miss.length ? ` · <span class="tg-few">${x.miss.length} ${tr("no encontradas")}</span>` : ""}</span></div>
           <button type="button" class="btn small ghost" data-dix="${i}" aria-label="Quitar de la lista">✕</button></div>
-        <div class="di-ec"><select data-dif="${i}" aria-label="Formato">${fmtOptions(x.f)}</select>
+        <div class="di-ec">${pre ? `<span class="di-step di-copies" title="Copias que compraste"><span class="hint">${tr("Copias")}</span><button type="button" class="btn small" data-diq="${i}|-1" aria-label="Una copia menos" ${q > 1 ? "" : "disabled"}>−</button><b>×${q}</b><button type="button" class="btn small" data-diq="${i}|1" aria-label="Una copia más">+</button></span>` : `<select data-dif="${i}" aria-label="Formato">${fmtOptions(x.f)}</select>`}
           <div class="seg di-st" role="group" aria-label="Estado"><button type="button" data-dis="${i}|building" aria-pressed="${x.st !== "built"}">Por armar</button><button type="button" data-dis="${i}|built" aria-pressed="${x.st === "built"}">✓ Ya armado</button></div></div>
-        ${x.st === "built" ? (nn ? `<label class="qa-chk di-chk"><input type="checkbox" data-dia="${i}" ${x.add ? "checked" : ""}> <span>${tr("Sumar a mi colección las")} ${nn} ${nn === 1 ? tr("carta que no tengo libre") : tr("cartas que no tengo libres")}</span></label>` : `<p class="hint di-ok">✓ Ya tienes todas sus cartas en tu colección.</p>`) : ""}
+        ${pre ? `<label class="di-am"><span class="hint">${tr("Mi colección")}</span><select data-diam="${i}" aria-label="Qué sumar a mi colección">
+            <option value="all" ${am === "all" ? "selected" : ""}>${tr("Sumar todas sus cartas")} (${all * q}${q > 1 ? ` = ${all} × ${q}` : ""})</option>
+            <option value="missing" ${am === "missing" ? "selected" : ""}>${tr("Sumar solo las que no tengo libres")} (${nn + all * (q - 1)})</option>
+            <option value="none" ${am === "none" ? "selected" : ""}>${tr("No tocar mi colección (ya las cargué)")}</option></select></label>
+          ${q > 1 ? `<p class="hint di-ok">${tr("Se crea un deck; las otras copias quedan en tu colección.")}</p>` : ""}` :
+        x.st === "built" ? (nn ? `<label class="qa-chk di-chk"><input type="checkbox" data-dia="${i}" ${x.add ? "checked" : ""}> <span>${tr("Sumar a mi colección las")} ${nn} ${nn === 1 ? tr("carta que no tengo libre") : tr("cartas que no tengo libres")}</span></label>` : `<p class="hint di-ok">✓ Ya tienes todas sus cartas en tu colección.</p>`) : ""}
       </div>`; }).join("")}</div>` : ""}
     <div class="qa-tb"><div class="qa-tsum" style="cursor:default"><b>${L.length ? `${L.length} ${L.length === 1 ? tr("deck por importar") : tr("decks por importar")}` : tr("La lista está vacía")}</b><small>${L.length ? tr("Revisa el estado de cada uno y toca Importar") : tr("Elige precons, links, listas o archivos y aparecen aquí")}</small></div>
       ${L.length ? `<button class="btn ghost small" id="diClear">Vaciar</button>` : ""}<button class="btn primary" id="diSave" ${L.length ? "" : "disabled"}>${L.length > 1 ? `Importar ${L.length} decks` : "Importar deck"}</button></div>`;
@@ -8216,8 +8276,10 @@ function diTray(){
   $$("[data-dif]", T).forEach(s => s.onchange = () => { const x = DI.list[+s.dataset.dif]; if(x){ x.f = s.value; diStore(); diTray(); } });
   $$("[data-dis]", T).forEach(b => b.onclick = () => { const [i, st] = b.dataset.dis.split("|"); const x = DI.list[+i]; if(x){ x.st = st; diStore(); diTray(); } });
   $$("[data-dia]", T).forEach(c => c.onchange = () => { const x = DI.list[+c.dataset.dia]; if(x){ x.add = c.checked; diStore(); } });
-  $$("[data-dix]", T).forEach(b => b.onclick = () => { DI.list.splice(+b.dataset.dix, 1); diStore(); diTray(); if(DI.tab === "prod" && DI.drawProd) DI.drawProd(); });
-  if($("#diClear")) $("#diClear").onclick = () => { if(!confirm(tr("¿Vaciar la lista? No se importa nada."))) return; DI.list = []; diStore(); diTray(); if(DI.tab === "prod" && DI.drawProd) DI.drawProd(); };
+  $$("[data-diam]", T).forEach(c => c.onchange = () => { const x = DI.list[+c.dataset.diam]; if(x){ x.am = c.value; diStore(); } });
+  $$("[data-diq]", T).forEach(b => b.onclick = () => { const [i, d] = b.dataset.diq.split("|"); const x = DI.list[+i]; if(!x) return; x.q = Math.max(1, (x.q || 1) + +d); diStore(); diTray(); const p = QA.prod && QA.prod.find(y => y.n === x.pi); if(p && DI.drawProd && DI.tab === "prod") DI.drawProd(p); });
+  $$("[data-dix]", T).forEach(b => b.onclick = () => { const x = DI.list.splice(+b.dataset.dix, 1)[0]; diStore(); diTray(); const p = x && QA.prod && QA.prod.find(y => y.n === x.pi); if(DI.tab === "prod" && DI.drawProd) DI.drawProd(p || null); });
+  if($("#diClear")) $("#diClear").onclick = () => { if(!confirm(tr("¿Vaciar la lista? No se importa nada."))) return; DI.list = []; diStore(); diTray(); if(DI.tab === "prod" && DI.drawProd) DI.drawProd(null); };
   if($("#diSave")) $("#diSave").onclick = diSave;
 }
 function diSave(){
@@ -8232,7 +8294,10 @@ function diSave(){
       const b = board === "commander" ? "main" : board; const e = d.cards.find(y => y.id === c.id && y.board === b); if(e) e.qty += qty; else d.cards.push({ id:c.id, qty, board:b }); });
     if(d.commander && !isCmdFmt(d)) d.format = "commander";
     if(x.miss && x.miss.length) d.notes = tr("No encontradas al importar") + ":\n" + x.miss.join("\n");
-    if(x.st === "built"){ if(x.add){ OWN = null; added += addNeedToCollection(builtNeedRows(x.c, d), `${tr("Deck armado")}: ${d.name}`); } d.status = "built"; }
+    if(x.src === "precon"){ const q = x.q || 1, am = x.am || "all", src = `${tr("Producto")}: ${x.pi || d.name}${q > 1 ? ` ×${q}` : ""}`; OWN = null;
+      if(am === "all") added += addNeedToCollection(allRowsNeed(x.c, q), src);
+      else if(am === "missing"){ added += addNeedToCollection(builtNeedRows(x.c, d), src); if(q > 1){ OWN = null; added += addNeedToCollection(allRowsNeed(x.c, q - 1), src); } } }
+    if(x.st === "built"){ if(x.add && x.src !== "precon"){ OWN = null; added += addNeedToCollection(builtNeedRows(x.c, d), `${tr("Deck armado")}: ${d.name}`); } d.status = "built"; }
     else { d.status = "building"; if(Array.isArray(S.settings.storeDecks) && !S.settings.storeDecks.includes(d.id)) S.settings.storeDecks.push(d.id); }
     OWN = null; made.push(d);
   });
