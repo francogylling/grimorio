@@ -27,11 +27,21 @@ def load_ci(path=None):
             req = lambda u: urllib.request.Request(u, headers={"User-Agent": "Grimorio/1.0", "Accept": "application/json"})
             with urllib.request.urlopen(req("https://api.scryfall.com/bulk-data"), timeout=60) as r:
                 lista = json.load(r).get("data") or []
-            uri = next((b["download_uri"] for b in lista if b.get("type") == "oracle_cards"), None)
+            ent = next((b for b in lista if b.get("type") == "oracle_cards"), None)
+            if not ent:
+                raise ValueError("Scryfall no listó oracle_cards en /bulk-data: %s" % [b.get("type") for b in lista])
+            # el enlace de descarga: download_uri (o el campo que lo reemplace)
+            uri = ent.get("download_uri") or next((v for k, v in ent.items() if isinstance(v, str) and "download" in k), None) \
+                or next((v for v in ent.values() if isinstance(v, str) and "data.scryfall.io" in v), None)
             if not uri:
-                raise ValueError("Scryfall no listó oracle_cards en /bulk-data")
+                raise ValueError("oracle_cards sin enlace de descarga: %s" % sorted(ent.keys()))
             with urllib.request.urlopen(req(uri), timeout=300) as r:
-                cards = json.load(r)
+                raw = r.read()
+            if raw[:2] == b"\x1f\x8b":  # viene comprimido
+                import gzip
+                raw = gzip.decompress(raw)
+            cards = json.loads(raw)
+            print("identidad de color desde", uri, "(%d cartas)" % len(cards))
     except Exception as e:  # sin colores esta semana: no es grave
         print("sin identidad de color:", type(e).__name__, e)
         return {}
