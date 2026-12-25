@@ -1182,6 +1182,22 @@ svg.emo-warn{color:#d68910}
 .gminfo span{display:inline-flex;align-items:center;gap:5px}
 .gminfo .ic{width:15px;height:15px}
 @media (max-width:640px){ .sheet{padding-top:56px} .sheet.gsheet{padding-top:18px} }
+/* ===== fase 21: sin íconos encima de controles nativos (Safari) ===== */
+.emow{display:inline-flex;align-items:center;gap:.3em}
+.csearch{flex:1 1 auto;min-width:0;position:static;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:0 11px}
+.csearch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.csearch .ic{position:static;color:var(--muted)}
+.csearch input[type=search]{flex:1 1 auto;width:auto;min-width:0;border:0;background:transparent;padding:8px 0;border-radius:0;outline:none;box-shadow:none}
+.csort{position:relative;display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:0 10px;cursor:pointer}
+.csort .ic{position:static;color:var(--muted)}
+.csort select{border:0;border-radius:0;background:transparent;padding:8px 18px 8px 0;max-width:210px;min-width:0;-webkit-appearance:none;appearance:none;cursor:pointer;outline:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0 center;background-size:16px}
+.csort:focus-within{border-color:var(--accent)}
+@media (max-width:640px){
+  .csort{width:44px;height:40px;padding:0;justify-content:center;flex:none}
+  .csort .ic{color:var(--ink)}
+  .csort select{position:absolute;inset:0;width:100%;max-width:none;height:100%;opacity:0;padding:0;color:inherit;background-image:none}
+}
 </style>
 </head>
 <body>
@@ -4932,6 +4948,7 @@ function emoText(n){
   const frag = document.createDocumentFragment(); let last = 0; EMO_RE.lastIndex = 0; let m;
   while((m = EMO_RE.exec(t))){ if(m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index))); frag.appendChild(emoSvg(m[1])); last = m.index + m[0].length; }
   if(last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+  if(/flex|grid/.test(getComputedStyle(p).display)){ const w = document.createElement("span"); w.className = "emow"; w.appendChild(frag); p.replaceChild(w, n); return; }
   p.replaceChild(frag, n);
 }
 function emoTree(root){
