@@ -40,7 +40,11 @@ def load_ci(path=None):
             if raw[:2] == b"\x1f\x8b":  # viene comprimido
                 import gzip
                 raw = gzip.decompress(raw)
-            cards = json.loads(raw)
+            try:
+                cards = json.loads(raw)
+            except ValueError:  # JSON Lines: una carta por línea
+                cards = [json.loads(x) for x in raw.splitlines() if x.strip() and x.strip() not in (b"[", b"]")]
+                cards = [c for c in cards if isinstance(c, dict)]
             print("identidad de color desde", uri, "(%d cartas)" % len(cards))
     except Exception as e:  # sin colores esta semana: no es grave
         print("sin identidad de color:", type(e).__name__, e)
