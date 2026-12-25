@@ -15,6 +15,7 @@ SEC = {"Commander": "c", "Display Commander": "x", "Main Deck": "m", "Sideboard"
 
 
 WUBRG = "WUBRG"
+NO_GAME = {"art_series", "token", "double_faced_token", "emblem"}
 
 
 def load_ci(path=None):
@@ -49,14 +50,18 @@ def load_ci(path=None):
     except Exception as e:  # sin colores esta semana: no es grave
         print("sin identidad de color:", type(e).__name__, e)
         return {}
-    ci = {}
+    exact, faces = {}, {}
     for c in cards:
+        if c.get("layout") in NO_GAME:  # las cartas de arte y las fichas no cuentan (Satya de arte saldría incolora)
+            continue
         v = "".join(k for k in WUBRG if k in (c.get("color_identity") or []))
         n = c.get("name") or ""
-        ci.setdefault(n, v)
-        for f in n.split(" // "):
-            ci.setdefault(f, v)
-    return ci
+        exact.setdefault(n, v)
+        if " // " in n:
+            for f in n.split(" // "):
+                faces.setdefault(f, v)
+    faces.update(exact)  # el nombre completo de una carta manda sobre la cara de otra
+    return faces
 
 
 def deck_ci(cards, ci):
