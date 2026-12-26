@@ -17,9 +17,12 @@ jobs:
         run: python3 scripts/update_rules.py
       - name: Actualizar la lista de productos (precons, Secret Lair…)
         run: python3 scripts/update_precons.py
+      - name: Actualizar las etiquetas de función (rampa, robo, barridos…)
+        run: python3 scripts/update_tags.py
+        continue-on-error: true
       - name: Guardar si cambiaron
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rules.json precons.json
-          git diff --cached --quiet || (git commit -m "Actualizar reglas y productos" && git push)
+          git add rules.json precons.json tags.json
+          git diff --cached --quiet || (git commit -m "Actualizar reglas, productos y etiquetas" && git push)
