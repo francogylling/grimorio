@@ -1422,6 +1422,9 @@ svg.emo-warn{color:#d68910}
 .wh-pct{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
 .wh-pct.hi{color:var(--ok)}
 .wh-c{font-size:12.5px;line-height:1.35}
+.wh-set{display:flex;align-items:center;gap:5px;font-size:13px;line-height:1.3;color:var(--ink)}
+.wh-set .seticon{width:16px;height:16px;margin:0;flex:none}
+.wh-set b{font-weight:600}
 .wh-r span+span::before{content:" · ";color:var(--muted)}
 .wh-i .wh-l a{margin-left:0;margin-right:10px}
 .wh-k{font-size:12px;margin-top:2px}
@@ -8685,7 +8688,7 @@ async function wpEntry(dir, id){
   const d = await wpJson(`${dir}/${id.slice(0, 2)}.json`);
   return d == null ? undefined : (d[id.slice(2)] || d[id.slice(2, 10)] || null);
 }
-function wpSet(code){ return WP.sets.has(code) ? Promise.resolve(WP.sets.get(code)) : wpJson(`productos/s/${code}.json`).then(j => { if(j) WP.sets.set(code, j); return j; }); }
+function wpSet(code){ return WP.sets.has(code) ? Promise.resolve(WP.sets.get(code)) : wpJson(`productos/s/${code}.json`).then(j => { if(j){ j.c = code; WP.sets.set(code, j); } return j; }); }
 function wpEnsure(id){
   if(!id || WP.busy.has(id) || (WP.p.has(id) && WP.d.has(id))) return;
   WP.busy.add(id);
@@ -8772,7 +8775,12 @@ function boosterName(t, setf, full){
     : t.replace(/[-_]/g, " ").replace(/\b\w/g, x => x.toUpperCase()) + " Booster");
   return full && setf && setf.n ? setf.n + " " + b : b;
 }
-const pname = (row, setf) => { const n = row[0] || ""; return setf && setf.n && !/^Secret Lair/i.test(setf.n) ? stripSet(n, setf.n) : n; };
+// el set al que pertenece cada producto: símbolo, nombre, código impreso y año (row[7] código, row[8] nombre)
+function setLine(row){
+  const S = row[7]; if(!S) return "";
+  const nm = row[8] || (WP.sets.get(S) && WP.sets.get(S).n) || S.toUpperCase(), y = row[3] ? String(row[3]).slice(0, 4) : "";
+  return `<div class="wh-set">${setIcon(S)}<span data-notr><b>${esc(nm)}</b> · ${esc(printedCode(S))}${y ? ` · ${esc(y)}` : ""}</span></div>`;
+}
 const CAT_SUB = { commander:"Mazo de Commander", theme:"Theme Deck", intro:"Intro Pack", duel:"Duel Deck", welcome:"Welcome Deck", planeswalker:"Planeswalker Deck",
   challenger:"Challenger Deck", starter_deck:"Starter Deck", championship:"Mazo de campeonato", event:"Event Deck", brawl:"Mazo de Brawl", planechase:"Planechase",
   archenemy:"Archenemy", tournament_deck:"Tournament Deck", battle_pack:"Battle Pack", clash:"Clash Pack", two_player_starter:"Starter Kit", game_night:"Game Night",
@@ -8839,13 +8847,13 @@ function randRow(o){
     : [...agg.values()].sort((a, b) => b.k - a.k).map(a => a.bonus ? `<span>${a.k > 1 ? `${a.k} cartas bonus` : "carta bonus"}</span>`
       : `<span data-notr>${a.k} ${esc(a.l)}</span>`).join(`<span data-notr> + </span>`) + (o.v ? ` <span>(puede variar)</span>` : "");
   const links = prodLinks(o.row);
-  return `<li class="wh-i"><div class="wh-t"><b data-notr>${esc(pname(o.row, o.sf))}</b><span class="wh-pct ${o.p >= 0.5 ? "hi" : ""}">${pctTxt(o.p)}</span></div>
-    <div class="hint wh-c">${what}</div>${links ? `<div class="wh-l">${links}</div>` : ""}</li>`;
+  return `<li class="wh-i"><div class="wh-t"><b data-notr>${esc(o.row[0])}</b><span class="wh-pct ${o.p >= 0.5 ? "hi" : ""}">${pctTxt(o.p)}</span></div>
+    ${setLine(o.row)}<div class="hint wh-c">${what}</div>${links ? `<div class="wh-l">${links}</div>` : ""}</li>`;
 }
 function fixedRow([row, sf]){
-  const links = prodLinks(row), extra = row[1] === "deck" && !row[6] && sf.n && !String(row[0]).includes(sf.n) ? sf.n : "";
+  const links = prodLinks(row), r = row[7] ? row : Object.assign(row.slice(), { 7:sf && sf.c, 8:sf && sf.n });
   return `<li class="wh-i"><div class="wh-t"><b data-notr>${esc(row[0])}</b><span class="wh-pct hi">fija</span></div>
-    <div class="hint wh-c"><span>${esc(catLabel(row))}</span>${extra ? ` <span data-notr>· ${esc(extra)}</span>` : ""}${row[3] ? ` <span data-notr>· ${esc(String(row[3]).slice(0, 4))}</span>` : ""}</div>${links ? `<div class="wh-l">${links}</div>` : ""}</li>`;
+    ${setLine(r)}<div class="hint wh-c"><span>${esc(catLabel(row))}</span></div>${links ? `<div class="wh-l">${links}</div>` : ""}</li>`;
 }
 const whList = (rows, n) => `<ul class="wh-list">${rows.slice(0, n).join("")}</ul>${rows.length > n ? `<details class="wh-more"><summary>${rows.length - n} productos más</summary><ul class="wh-list">${rows.slice(n).join("")}</ul></details>` : ""}`;
 function whereHtml(c){
