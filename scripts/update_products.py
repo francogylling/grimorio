@@ -11,7 +11,7 @@ producto sellado. Precio de los productos sellados: lista oficial de Card Kingdo
         b: sobres en que sale y cuántas copias trae en promedio cada sobre (normal y foil).
         p: productos que la traen fija: el producto i de productos/s/<set>.json.
     productos/s/fdn.json  {"n": nombre, "r": fecha, "b": {"play": {"n": nombre del sobre, "p": [[i, sobres, puede variar], …]}},
-                           "p": [[nombre, categoría, subtipo, fecha, precio CK, ruta CK, id TCGplayer, set del producto], …]}
+                           "p": [[nombre, categoría, subtipo, fecha, precio CK, ruta CK, id TCGplayer, código y nombre del set del producto], …]}
         b: cada tipo de sobre del set y los productos que lo traen (el sobre suelto, cajas, bundles, Draft Night…).
 
 La clave de cada carta es como en precios/: el id sin sus 2 primeras letras, recortado a 8 (entero si choca).
@@ -218,17 +218,23 @@ def main(ap_path=None, ck_path=None):
     # ---- 3) archivos por set y referencias de cada carta ----
     SF = {}  # set -> {"n","r","b":{tipo:{"n","p":[]}}, "p":[], "_idx":{uuid: i}}
 
+    def set_of(S):
+        return sets.get(S.upper()) or next((v for k, v in sets.items() if low(k) == S), {}) or {}
+
     def setfile(S):
         if S not in SF:
-            s = sets.get(S.upper()) or next((v for k, v in sets.items() if low(k) == S), {}) or {}
+            s = set_of(S)
             SF[S] = {"n": s.get("name") or S.upper(), "r": s.get("releaseDate") or "", "b": {}, "p": [], "_idx": {}}
         return SF[S]
+
+    def set_name(S):  # el set al que pertenece el producto, para mostrarlo en la ficha
+        return set_of(S).get("name") or S.upper()
 
     def prod_row(p):
         ids = p.get("identifiers") or {}
         c = ck.get(str(ids.get("cardKingdomId") or "")) or ()
         return [p.get("name") or "", low(p.get("category")), low(p.get("subtype")), p.get("_date") or "",
-                c[0] if c else None, c[2] if c else "", ids.get("tcgplayerProductId") or "", p["_set"]]
+                c[0] if c else None, c[2] if c else "", ids.get("tcgplayerProductId") or "", p["_set"], set_name(p["_set"])]
 
     def prod_ref(S, key, row):
         f = setfile(S)
@@ -270,7 +276,7 @@ def main(ap_path=None, ck_path=None):
         cards = deck_cards(d)
         if not cards:
             continue
-        i = prod_ref(d["_set"], "deck:" + dk[1], [d.get("name") or "", "deck", low(d.get("type")), d.get("_date") or "", None, "", "", d["_set"]])
+        i = prod_ref(d["_set"], "deck:" + dk[1], [d.get("name") or "", "deck", low(d.get("type")), d.get("_date") or "", None, "", "", d["_set"], set_name(d["_set"])])
         for cu in cards:
             REF[cu].add((d["_set"], i))
 
