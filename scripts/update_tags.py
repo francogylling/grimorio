@@ -14,6 +14,12 @@ Genera tags.json en la raíz del repo:
 
 "c" guarda para cada carta una máscara de bits según el orden de "t". Una carta que no aparece no
 tiene ninguna de esas funciones. Lo corre cada lunes .github/workflows/reglas.yml.
+
+Desde la fase 40 hay además "t2" / "c2" (mismo formato, aparte para que las versiones viejas de la app no se
+confundan): qué clase de rampa es (roca, criatura de maná, tierras, ritual, abarata hechizos), robo repetido,
+recursión (recupera OTRAS cartas del cementerio), reanimar, contra cementerios, qué puede quitar cada remoción o
+barrido (criaturas, artefactos, encantamientos, planeswalkers, tierras) y barridos que solo tocan a los rivales.
+Las que abaratan hechizos (otag:cost-reducer) cuentan también como Rampa.
 """
 import datetime
 import json
@@ -31,7 +37,16 @@ TAGS = ["Rampa", "Robo", "Tutor", "Remoción", "Contrahechizo", "Barrido", "Prot
         "Barrido de tierras", "Barrido de artefactos", "Barrido de encantamientos", "Barrido de artefactos y encantamientos",
         "Barrido de planeswalkers", "Barrido de artefactos, encantamientos y tierras", "Negación masiva de tierras"]
 OTAGS = ["ramp", "draw", "card-advantage", "tutor", "tutor-land", "removal", "spot-removal", "sweeper", "counterspell",
-         "protection", "mass-land-denial"]
+         "protection", "mass-land-denial",
+         # fase 40: detalle de cada función (van en "t2")
+         "cost-reducer", "mana-rock", "mana-dork", "land-ramp", "extra-land", "ritual", "repeatable-draw",
+         "recursion", "reanimate", "graveyard-hate", "creature-removal", "artifact-removal", "enchantment-removal",
+         "planeswalker-removal", "land-removal", "sweeper-one-sided"]
+# Las que empiezan con «@» son datos para el Análisis, no etiquetas que se muestren: qué puede quitar cada remoción o
+# barrido (@nocre = remoción puntual que NO quita criaturas, que son pocas; @art, @enc, @pw, @land) y @1side = barrido
+# que solo toca a los rivales.
+TAGS2 = ["Roca de maná", "Criatura de maná", "Rampa de tierras", "Ritual", "Abarata hechizos", "Robo repetido",
+         "Recursión", "Reanimar", "Contra cementerios", "@nocre", "@art", "@enc", "@pw", "@land", "@1side"]
 
 
 def rx(*parts):
@@ -99,6 +114,45 @@ TUTOR_SELF = rx(
     r"reveal (the top|cards from the top)", r"outside the game", r"transmute", r"\bconjure", r"\bseek",
     r"\bdiscover", r"\bdredge", r"on top of (your|their) library", r"draft a card|spellbook",
 )
+# Abaratan TUS hechizos (Starnheim Aspirant, Herald's Horn, Etherium Sculptor…): eso es rampa. No cuentan las que solo
+# se abaratan a sí mismas (Blasphemous Act, affinity) ni las que abaratan a todos por igual (Helm of Awakening).
+COST_REDUCER = rx(r"\byou cast\b[^.]{0,80}\bcosts? [^.]{0,30}\bless\b", r"\bspells? you cast cost\b")
+
+
+# Recursión = recupera OTRAS cartas de un cementerio (a la mano, al campo o lanzarlas desde ahí). Scryfall también
+# marca así a las que solo se recuperan a sí mismas (Bloodghast, Arclight Phoenix, unearth, escape, auras que vuelven
+# a la mano): esas son resistentes, no recursión, y quedan afuera.
+SELF_KW = re.compile(r"^\s*(flashback|escape|unearth|embalm|eternalize|disturb|retrace|jump-start|aftermath|encore|"
+                     r"scavenge|dredge|recover|haunt|persist|undying|reinforce|channel|blitz|mayhem|harmonize)\b.*$", re.I | re.M)
+RECUR_OTHER = rx(
+    r"\b(return|put|cast|play)s?\b[^.]{0,90}\b(cards?|permanents?|creatures?|artifacts?|enchantments?|instants?|sorcer(y|ies)|lands?|spells?)\b"
+    r"[^.]{0,60}\bfrom (your|a|an|any|target player's|their|each player's|all|its owner's|that player's|an opponent's) graveyards?",
+    r"\b(target|another|other|each|all|up to \w+|any number of|that|those)\b[^.]{0,50}\bcards?\b[^.]{0,40}\b(in|from) (your|a|their|its owner's|any|all) graveyards?",
+    r"graveyards?\b[^.]{0,60}\b(onto|to) the battlefield",
+    r"\bcards? in your graveyard (gains?|has|have)\b",
+    r"\bfrom (your|their|a) graveyard (to|onto|into) (your|their|its owner's|the)",
+    r"exiles? all creature cards from (their|all) graveyards?",
+)
+RECUR_SELF = rx(r"\b(return|put|cast|play)s?\s+(CARDNAME|this card|this creature|this permanent|it)\b[^.]{0,40}\bfrom (your|a) graveyard",
+                r"\bCARDNAME\b[^.]{0,30}from your graveyard")
+
+
+def self_named(name, t):
+    t = REMINDER.sub(" ", t)
+    for nm in [name] + name.split(" // "):
+        if nm:
+            t = t.replace(nm, "CARDNAME")
+        short = nm.split(",")[0]
+        if len(short) > 3:
+            t = t.replace(short, "CARDNAME")
+    return t
+
+
+def recurs_others(name, t):
+    x = RECUR_SELF.sub(" ", SELF_KW.sub(" ", self_named(name, t)))
+    return bool(RECUR_OTHER.search(x))
+
+
 # Remoción que solo obliga a bloquear (provoke, Lure): no saca nada de la mesa.
 FORCED_BLOCK = rx(r"\bprovoke\b", r"blocks? (it|this creature|target creature)[^.]{0,30}if able", r"all creatures able to block")
 REAL_REMOVAL = rx(
@@ -129,12 +183,27 @@ KIND_ES = {"A": "artefactos", "E": "encantamientos", "P": "planeswalkers", "L": 
 ALL_LANDS = rx(r"(destroy|exile|return|sacrifices?) [^.]{0,40}\ball (other )?([\w'-]+ ){0,3}lands?\b")
 
 
-def wipe_scope(text):
-    """Qué tipos de permanentes barre: C (criaturas o de todo), L, A, E, P."""
+CARDS_PHRASE = re.compile(r"\b([\w-]+ ){0,2}cards?\b", re.I)
+# «Exile all creatures you control» (Synthetic Destiny, Mass Polymorph) no es un barrido: solo toca lo tuyo. Ojo: «each
+# creature except for tokens you control» (Ajani Unrelenting) o «where X is the number of Gates you control» sí barren.
+ONLY_MINE = re.compile(r"^(all|each|every)\s+(?:(?!except\b|for\b|but\b|and\b|or\b|with\b|without\b|that\b|where\b|the\b|"
+                       r"number\b|of\b|to\b|in\b)[\w'-]+\s+){0,2}(creatures?|permanents?|artifacts?|enchantments?|lands?|tokens?|"
+                       r"planeswalkers?|forests?|islands?|swamps?|mountains?|plains)\s+you control\b", re.I)
+
+
+def wipe_scope(text, mine=None):
+    """Qué tipos de permanentes barre: C (criaturas o de todo), L, A, E, P. Si recibe una lista en mine, anota ahí
+    las frases «todas … que controlas» que se saltó (solo tocan lo tuyo)."""
     t = SELF_REF.sub(" ", BURN_TPL.sub(" ", text))
     found = set()
     for m in MASS.finditer(t):
         clause = re.split(r"[.;\n]", t[m.start():m.start() + 140])[0]
+        if ONLY_MINE.search(clause):
+            if mine is not None:
+                mine.append(clause)
+            continue
+        # «todas las cartas de criatura reveladas / de tu cementerio» son cartas, no permanentes en la mesa
+        clause = CARDS_PHRASE.sub(" ", clause)
         found |= {k for k, r in NOUNS if r.search(clause)}
     for m in REST.finditer(t):  # «elige una criatura y destruye el resto»: barre lo que se eligió
         found |= {k for k, r in NOUNS if r.search(t[max(0, m.start() - 170):m.start()])}
@@ -160,7 +229,10 @@ def ultimate_only(name, text):
 
 
 def wipe_tag(text):
-    found = wipe_scope(text)
+    mine = []
+    found = wipe_scope(text, mine)
+    if not found and mine:  # solo barre tus propias cosas
+        return None
     if "C" in found:
         return "Barrido"
     kinds = [KIND_ES[k] for k in ("A", "E", "P", "L") if k in found]
@@ -223,6 +295,9 @@ def main():
     opp = {n for n in s["ramp"] & (s["spot-removal"] | s["sweeper"]) if OPP_RAMP.search(text[n])}
     removal = s["spot-removal"] | (s["removal"] - s["sweeper"] - s["counterspell"])
     ramp = {n for n in s["ramp"] - opp if RAMP_TEXT.search(text[n])}
+    # fase 40: las que abaratan tus hechizos también aceleran tu maná (Starnheim Aspirant en un mazo de ángeles)
+    cost_red = {n for n in s["cost-reducer"] - opp if COST_REDUCER.search(REMINDER.sub(" ", text[n]))}
+    ramp |= cost_red
     # buscar una tierra y ponerla en juego es rampa, no tutor (Cultivate); las tierras que buscan tierras tampoco
     # (Evolving Wilds). Expedition Map o Sylvan Scrying sí son tutores (de tierras).
     land_ramp = s["tutor-land"] & (ramp | {n for n in s["tutor-land"] if "Land" in TYPES.get(n, "").split(" // ")[0]})
@@ -253,24 +328,51 @@ def main():
             groups[w] = set()
         if w:
             groups[w].add(n)
+    # fase 40: el detalle de cada función ("t2"). Cada una se cruza con su función, para que diga lo mismo que el reparto.
+    wipes = set().union(*(groups[t] for t in TAGS if t == "Barrido" or t.startswith("Barrido de")))
+    kill = groups["Remoción"] | wipes
+    recur = {n for n in s["recursion"] if recurs_others(n, text[n])}
+    groups2 = {
+        "Roca de maná": s["mana-rock"] & ramp,
+        "Criatura de maná": s["mana-dork"] & ramp,
+        "Rampa de tierras": (s["land-ramp"] | s["extra-land"]) & ramp,
+        "Ritual": s["ritual"] & ramp,
+        "Abarata hechizos": cost_red,
+        "Robo repetido": s["repeatable-draw"] & groups["Robo"],
+        "Recursión": recur,
+        "Reanimar": s["reanimate"] & recur,
+        "Contra cementerios": s["graveyard-hate"],
+        "@nocre": groups["Remoción"] - s["creature-removal"],
+        "@art": s["artifact-removal"] & kill,
+        "@enc": s["enchantment-removal"] & kill,
+        "@pw": s["planeswalker-removal"] & kill,
+        "@land": s["land-removal"] & kill,
+        "@1side": s["sweeper-one-sided"] & wipes,
+    }
     # Si Scryfall devolvió mucho menos que la última vez, mejor no tocar el archivo.
     try:
         old = json.load(open(OUT, encoding="utf-8"))
         before = {t: sum(1 for m in old["c"].values() if m & (1 << i)) for i, t in enumerate(old["t"])}
-        for t, names in groups.items():
+        before.update({t: sum(1 for m in old.get("c2", {}).values() if m & (1 << i)) for i, t in enumerate(old.get("t2", []))})
+        for t, names in [*groups.items(), *groups2.items()]:
             if before.get(t, 0) >= 50 and len(names) < before[t] * 0.8:
                 raise SystemExit(f"{t}: {len(names)} cartas, antes {before[t]}. No actualizo tags.json.")
     except (FileNotFoundError, KeyError, ValueError):
         pass
-    masks = {}
+    masks, masks2 = {}, {}
     for i, t in enumerate(TAGS):
         for n in groups[t]:
             masks[n] = masks.get(n, 0) | (1 << i)
-    out = {"d": datetime.date.today().isoformat(), "t": TAGS, "c": dict(sorted(masks.items()))}
+    for i, t in enumerate(TAGS2):
+        for n in groups2[t]:
+            masks2[n] = masks2.get(n, 0) | (1 << i)
+    out = {"d": datetime.date.today().isoformat(), "t": TAGS, "c": dict(sorted(masks.items())),
+           "t2": TAGS2, "c2": dict(sorted(masks2.items()))}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(f"tags.json: {len(masks)} cartas · " + ", ".join(f"{t} {len(groups[t])}" for t in TAGS if groups[t])
           + f" · rampa solo del rival quitada: {', '.join(sorted(opp)) or 'ninguna'}")
+    print("detalle (t2): " + ", ".join(f"{t} {len(groups2[t])}" for t in TAGS2) + f" · {len(masks2)} cartas")
 
 
 if __name__ == "__main__":
